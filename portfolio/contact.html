@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        xintegrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="style-contact.css">
+</head>
+
+<body>
+    <div class="main-content">
+        <div class="form-container">
+            <h1>Contact Me</h1>
+            <p class="form-description">I am happy to connect and discuss potential collaborations or just chat about
+                technology. Please fill out the form below and I will get back to you as soon as I can.</p>
+
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="form-btn">Send Message</button>
+            </form>
+
+            <div id="success-message">
+                <i class="fa-solid fa-circle-check"></i> Form submitted successfully!
+            </div>
+        </div>
+
+        <a href="main.html" class="form-btn return-btn">
+            <i class="fa-solid fa-arrow-left"></i> Return to Main Page
+        </a>
+    </div>
+
+    <script>
+        // Get elements from the DOM
+        const form = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+
+        // Add an event listener for form submission
+        form.addEventListener('submit', function (event) {
+            // Prevent the default form submission that would reload the page
+            event.preventDefault();
+
+            // Display the success message with a smooth fade-in effect
+            successMessage.classList.add('visible');
+
+            // Clear the form fields after submission
+            form.reset();
+
+            // Hide the success message after 5 seconds
+            setTimeout(function () {
+                successMessage.classList.remove('visible');
+            }, 5000);
+        });
+    </script>
+</body>
+
+</html>
